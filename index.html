@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تولدت مبارک عمه جان</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Konfeti animasyonu */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: absolute;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Balon animasyonu */
+        .balloon {
+            position: fixed;
+            bottom: -100px;
+            font-size: 60px;
+            animation: balloon-float 6s ease-in infinite;
+            pointer-events: none;
+        }
+
+        @keyframes balloon-float {
+            to {
+                transform: translateY(-120vh);
+                opacity: 0;
+            }
+        }
+
+        /* Kalp animasyonu */
+        .heart {
+            position: fixed;
+            color: #ff2d55;
+            font-size: 20px;
+            animation: heart-float 2s ease-out forwards;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @keyframes heart-float {
+            to {
+                transform: translateY(-100px) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+
+        .hint {
+            margin: 15px 0;
+            font-size: 1.1em;
+            background: rgba(255,255,255,0.2);
+            padding: 12px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Pasta konteyner */
+        .cake-wrapper {
+            margin: 30px 0;
+            display: inline-block;
+        }
+
+        #cakeBtn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.3s;
+        }
+
+        #cakeBtn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Animasyonlu pasta */
+        .cake-container {
+            position: relative;
+            width: 200px;
+            height: 250px;
+            margin: 0 auto;
+        }
+
+        .cake {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 120px;
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            border-radius: 10px 10px 40px 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .cake::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            right: 10px;
+            height: 30px;
+            background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%);
+            border-radius: 10px;
+        }
+
+        .cake::after {
+            content: '🎂';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+        }
+
+        .candles {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 25px;
+        }
+
+        .candle {
+            position: relative;
+            width: 8px;
+            height: 60px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            border-radius: 3px;
+        }
+
+        .flame {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 20px;
+            background: radial-gradient(ellipse at center, #FFFF00 0%, #FF4500 70%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 0.2s infinite alternate;
+            opacity: 1;
+            transition: opacity 0.5s;
+        }
+
+        .flame.blown {
+            opacity: 0;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.1, 0.95); }
+        }
+
+        .smoke {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+            opacity: 0;
+            animation: smoke-rise 2s ease-out forwards;
+        }
+
+        @keyframes smoke-rise {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                opacity: 0.7;
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-50px);
+            }
+        }
+
+        /* Dilek kutusu */
+        #wishBox {
+            display: none;
+            margin-top: 25px;
+            background: rgba(255,255,255,0.95);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #wishBox h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 16px;
+            font-family: Tahoma, sans-serif;
+            resize: vertical;
+            color: #333;
+            direction: rtl;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+
+        .btn-send {
+            margin-top: 15px;
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-send:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(76, 175, 80, 0.9);
+            border-radius: 12px;
+            font-size: 1.2em;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .subtitle {
+                font-size: 1.2em;
+            }
+            
+            .hint {
+                font-size: 1em;
+            }
+            
+            .cake-container {
+                width: 160px;
+                height: 220px;
+            }
+            
+            .cake {
+                width: 150px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<script>
+    // Konfeti oluştur
+    for (let i = 0; i < 30; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.background = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#ff9ff3'][Math.floor(Math.random() * 5)];
+        confetti.style.animationDelay = Math.random() * 3 + 's';
+        confetti.style.animationDuration = (3 + Math.random() * 2) + 's';
+        document.body.appendChild(confetti);
+    }
+
+    // Balon oluştur
+    setInterval(() => {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        balloon.innerHTML = '🎈';
+        balloon.style.left = Math.random() * 100 + '%';
+        balloon.style.animationDuration = (4 + Math.random() * 2) + 's';
+        document.body.appendChild(balloon);
+        setTimeout(() => balloon.remove(), 6000);
+    }, 2000);
+
+    // Uçan kalpler
+    setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '❤';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.top = Math.random() * 100 + '%';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+    }, 800);
+</script>
+
+<div class="container">
+    <h1>🎉 تولدت مبارک 🎉</h1>
+    <div class="subtitle">عمه عزیزم</div>
+    
+    <p class="hint">
+        💝 روی کیک کلیک کن تا شمع ها خاموش بشن<br>
+        بعدش آرزوتو بنویس
+    </p>
+
+    <div class="cake-wrapper">
+        <button id="cakeBtn" type="button" aria-label="کیک تولد">
+            <div class="cake-container">
+                <div class="candles" id="candles">
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+                <div class="cake"></div>
+            </div>
+        </button>
+    </div>
+
+    <div id="wishBox">
+        <h3>✨ آرزویت را بنویس ✨</h3>
+        <form id="wishForm">
+            <textarea 
+                id="wishText" 
+                placeholder="عمه جان، بگو چی آرزو میکنی... من هم همون رو برات آرزو میکنم 💕"
+                required
+            ></textarea>
+            <button class="btn-send" type="submit">💌 ارسال آرزو</button>
+        </form>
+    </div>
+
+    <div id="successMessage" class="success-message">
+        ✅ آرزوت ثبت شد! امیدوارم همه آرزوهات برآورده بشه عمه جان! 🌟
+    </div>
+</div>
+
+<script>
+    const cakeBtn = document.getElementById('cakeBtn');
+    const candles = document.getElementById('candles');
+    const wishBox = document.getElementById('wishBox');
+    const wishForm = document.getElementById('wishForm');
+    const successMessage = document.getElementById('successMessage');
+    
+    let candleBlown = false;
+
+    cakeBtn.addEventListener('click', () => {
+        if (!candleBlown) {
+            candleBlown = true;
+            
+            // Şamları söndür
+            const flames = document.querySelectorAll('.flame');
+            flames.forEach((flame, index) => {
+                setTimeout(() => {
+                    flame.classList.add('blown');
+                    
+                    // Duman efekti
+                    const smoke = document.createElement('div');
+                    smoke.className = 'smoke';
+                    smoke.innerHTML = '💨';
+                    flame.parentElement.appendChild(smoke);
+                    setTimeout(() => smoke.remove(), 2000);
+                }, index * 200);
+            });
+            
+            // Dilek kutusunu göster
+            setTimeout(() => {
+                wishBox.style.display = 'block';
+                document.getElementById('wishText').focus();
+            }, 1000);
+            
+            // Ekstra konfeti
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-20px';
+                    confetti.style.background = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#ff9ff3'][Math.floor(Math.random() * 5)];
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 50);
+            }
+        }
+    });
+
+    wishForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const wishText = document.getElementById('wishText').value.trim();
+        
+        if (wishText) {
+            // SQL базасына жіберу
+            try {
+                const response = await fetch('save_wish.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: 'wish=' + encodeURIComponent(wishText)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    wishBox.style.display = 'none';
+                    successMessage.style.display = 'block';
+                    
+                    // Kalp patlaması
+                    for (let i = 0; i < 30; i++) {
+                        setTimeout(() => {
+                            const heart = document.createElement('div');
+                            heart.className = 'heart';
+                            heart.innerHTML = '💖';
+                            heart.style.left = (30 + Math.random() * 40) + '%';
+                            heart.style.top = (30 + Math.random() * 40) + '%';
+                            heart.style.fontSize = (20 + Math.random() * 20) + 'px';
+                            document.body.appendChild(heart);
+                            setTimeout(() => heart.remove(), 2000);
+                        }, i * 30);
+                    }
+                } else {
+                    alert('خطا در ذخیره آرزو. لطفا دوباره تلاش کنید.');
+                }
+            } catch (error) {
+                console.error('Ошибка:', error);
+                alert('خطا در ارتباط با سرور');
+            }
+        }
+    });
+
+    // Her yere tıklandığında kalp
+    document.addEventListener('click', (e) => {
+        if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'TEXTAREA') {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤';
+            heart.style.left = e.pageX + 'px';
+            heart.style.top = e.pageY + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 2000);
+        }
+    });
+</script>
+
+</body>
+</html>
